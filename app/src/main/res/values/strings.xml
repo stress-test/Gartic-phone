@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Gartic Auto Draw</string>
+    <string name="svc_desc">Dùng để tự động vẽ ảnh lên khung vẽ của game bằng các cử chỉ chạm.</string>
+</resources>
