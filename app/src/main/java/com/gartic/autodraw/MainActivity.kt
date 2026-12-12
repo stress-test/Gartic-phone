@@ -101,11 +101,12 @@ class MainActivity : ComponentActivity() {
             textSize = 14f
             text = "\nCách dùng:\n" +
                 "1. Bật dịch vụ \"Gartic Auto Draw\" trong Trợ năng.\n" +
-                "2. Chọn ảnh, xem ảnh xem trước (đã đổi sang bảng màu của game).\n" +
-                "3. Mở game tới màn vẽ. Bảng nút nổi hiện ở trên cùng.\n" +
-                "4. Bấm \"Căn chỉnh\" và chạm theo hướng dẫn (2 góc khung vẽ + 12 ô màu). Chỉ cần làm 1 lần.\n" +
-                "5. Chọn cọ dày trong game, bấm \"Thử nét\" để xem bề rộng nét, chỉnh thanh Cỡ nét cho khớp.\n" +
-                "6. Bấm \"Vẽ\". Bấm \"Dừng\" để dừng bất kỳ lúc nào."
+                "2. Chọn ảnh, xem ảnh xem trước (đã đổi sang 22 màu của game).\n" +
+                "3. Mở game tới màn vẽ, để bảng màu ở vị trí ban đầu (chưa vuốt). Bảng nút nổi hiện lên.\n" +
+                "4. Bấm \"Căn chỉnh\" và chạm theo hướng dẫn: 2 góc khung vẽ, 12 ô màu, rồi app tự cuộn bảng màu và bạn chạm tiếp 10 ô còn lại. App tự lấy màu thật của từng ô. Chỉ cần làm 1 lần.\n" +
+                "5. Chọn cọ dày trong game, bấm \"Thử nét\" để xem bề rộng, chỉnh thanh Cỡ nét cho khớp.\n" +
+                "6. Bấm \"Vẽ\". Bảng nút sẽ tự thu nhỏ thành biểu tượng; chạm vào để mở lại và bấm Dừng.\n\n" +
+                "Bảng nút: kéo ✥ để di chuyển, ◐ đổi độ mờ, – để thu nhỏ."
         })
 
         setContentView(ScrollView(this).apply { addView(root) })
@@ -122,6 +123,7 @@ class MainActivity : ComponentActivity() {
     private fun refresh() {
         val bmp = src ?: return
         Thread {
+            Cfg.applyColors(this)
             val lay = Quantizer.layout(Cfg.canvas(this), Cfg.step(this), bmp.width, bmp.height)
             val g = Quantizer.grid(bmp, lay.cols, lay.rows)
             val n = Quantizer.plan(g, lay.cols, lay.rows).size

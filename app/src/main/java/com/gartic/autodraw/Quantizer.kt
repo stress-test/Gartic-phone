@@ -57,9 +57,13 @@ object Quantizer {
     fun plan(grid: IntArray, cols: Int, rows: Int): List<Stroke> {
         val counts = IntArray(Palette.size)
         grid.forEach { counts[it]++ }
+        // Vẽ hết các màu của trang bảng màu "nặng" hơn trước để chỉ phải cuộn bảng màu 1 lần.
+        val pageSum = IntArray(2)
+        for (i in 0 until Palette.size) if (i != Palette.WHITE) pageSum[Palette.pageOf(i)] += counts[i]
+        val firstPage = if (pageSum[1] > pageSum[0]) 1 else 0
         val order = (0 until Palette.size)
             .filter { it != Palette.WHITE && counts[it] > 0 }
-            .sortedByDescending { counts[it] }
+            .sortedWith(compareBy<Int>({ if (Palette.pageOf(it) == firstPage) 0 else 1 }, { -counts[it] }))
         val rank = IntArray(Palette.size) { -1 }
         order.forEachIndexed { i, c -> rank[c] = i }
 
